@@ -1,0 +1,30 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "devices": {
+      "$deviceId": {
+        ".read": "auth != null && auth.token.email === 'YOUR_ALLOWED_EMAIL'",
+        "control": {
+          "target": {
+            ".write": "auth != null && auth.token.email === 'YOUR_ALLOWED_EMAIL'",
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 300"
+          },
+          "updatedAt": {
+            ".write": "auth != null && auth.token.email === 'YOUR_ALLOWED_EMAIL'",
+            ".validate": "newData.isNumber()"
+          },
+          "updatedBy": {
+            ".write": "auth != null && auth.token.email === 'YOUR_ALLOWED_EMAIL'",
+            ".validate": "newData.isString()"
+          }
+        },
+        "history": {
+          "$entry": {
+            ".write": "auth != null && auth.token.email === 'YOUR_ALLOWED_EMAIL' && !newData.exists()"
+          }
+        }
+      }
+    }
+  }
+}

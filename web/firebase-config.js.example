@@ -1,0 +1,19 @@
+// Copy this file to `web/firebase-config.js` and fill in the values from
+//   Firebase console -> Project settings -> General -> Your apps -> Web app -> SDK setup.
+//
+//   cp web/firebase-config.js.example web/firebase-config.js
+//
+// `web/firebase-config.js` is gitignored. These values are not secrets (they ship
+// to every browser anyway) — access is controlled by `database.rules.json`, not by
+// hiding the config.
+
+window.firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
+  projectId: "YOUR_PROJECT",
+  appId: "1:000000000000:web:0000000000000000000000",
+};
+
+// Optional: default device id when the URL has no `?device=<id>`.
+// window.defaultDeviceId = "grill-01";

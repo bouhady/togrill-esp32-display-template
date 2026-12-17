@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#050507" />
+<title>Grill Monitor</title>
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="icon" href="/icons/icon-192.png" />
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="Grill" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="viewport-wrapper">
+  <main class="app-shell" aria-label="Grill Monitor">
+
+    <!-- Boot failure: SDK blocked or firebase-config.js missing -->
+    <section class="centered-card" id="boot-error" hidden>
+      <h1 class="centered-title">Grill Monitor</h1>
+      <p class="centered-text" id="boot-error-msg"></p>
+    </section>
+
+    <!-- Sign-in -->
+    <section class="centered-card" id="auth-screen" hidden>
+      <h1 class="centered-title">Grill Monitor</h1>
+      <span class="device-pill" id="auth-device">grill-01</span>
+      <p class="centered-text">Sign in to view live probe temperatures and set the grill target.</p>
+      <button type="button" id="signInBtn" class="primary-btn">Sign in with Google</button>
+      <p class="centered-note" id="auth-note" hidden></p>
+    </section>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard" hidden>
+
+      <!-- 1. COMPACT HEADER BAR -->
+      <header class="header-bar">
+        <div class="header-left">
+          <div class="brand-row">
+            <span class="brand-title">Grill Monitor</span>
+            <span class="device-pill" id="devicePill">grill-01</span>
+          </div>
+          <div class="status-line" id="statusLine">
+            <span class="live-dot" id="liveDot" aria-hidden="true"></span>
+            <span class="status-online-text" id="statusText">Connecting</span>
+            <span class="status-sep">·</span>
+            <span id="statusRssi">-- dBm</span>
+            <span class="status-sep">·</span>
+            <span id="statusAge">no data</span>
+          </div>
+        </div>
+        <button type="button" id="signOutBtn" class="signout-btn" title="Sign out">Sign out</button>
+      </header>
+
+      <!-- 2. UNIFIED TOP CHART -->
+      <section class="chart-card" aria-label="Unified temperature chart">
+        <div class="toolbar-row">
+          <div class="segmented" role="group" aria-label="Timeframe">
+            <button type="button" class="seg-btn" data-range="3600">1h</button>
+            <button type="button" class="seg-btn active" data-range="21600">6h</button>
+            <button type="button" class="seg-btn" data-range="86400">24h</button>
+          </div>
+          <button type="button" id="liveResetBtn" class="live-btn is-live" title="Reset to latest live view">
+            ● Live
+          </button>
+        </div>
+
+        <div class="controls-row">
+          <div class="segmented" role="group" aria-label="Interaction mode">
+            <button type="button" class="seg-btn active" data-mode="cursor">Cursor</button>
+            <button type="button" class="seg-btn" data-mode="pan">Pan</button>
+          </div>
+          <div class="zoom-controls">
+            <button type="button" id="zoomOutBtn" class="zoom-btn" aria-label="Zoom out" title="Zoom out">−</button>
+            <button type="button" id="zoomInBtn" class="zoom-btn" aria-label="Zoom in" title="Zoom in">+</button>
+          </div>
+        </div>
+
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="tempChart"></canvas>
+          <span class="chart-hint" id="chartHint">Drag for crosshair</span>
+        </div>
+      </section>
+
+      <!-- 3. WRAPPED 4x2 NUMERIC SENSOR READOUT -->
+      <section class="sensors-section" aria-label="Sensor readings">
+        <div class="sensors-header">
+          <span id="sensorsLead">Channels · Tap to toggle</span>
+          <span id="gridTimestamp" class="sensors-timestamp">LIVE</span>
+        </div>
+        <div class="sensor-grid" id="sensorGrid"></div>
+      </section>
+
+      <!-- 4. DOCKED BOTTOM TARGET CONTROL BAR -->
+      <section class="target-card" aria-label="Target temperature control">
+        <div class="target-top-row">
+          <div class="target-meta-col">
+            <span class="target-title">Target</span>
+            <span class="target-hint" id="targetMeta">not set yet</span>
+          </div>
+          <div class="target-actions">
+            <div class="target-input-wrap">
+              <input id="targetInput" type="number" min="0" max="300" step="1" value="0" aria-label="Target temperature in Celsius" />
+              <span class="unit">°C</span>
+            </div>
+            <button type="button" id="saveTargetBtn" class="save-btn">Save</button>
+          </div>
+        </div>
+        <div class="slider-row">
+          <input id="targetSlider" type="range" min="0" max="300" step="1" value="0" aria-label="Target temperature slider" />
+          <div class="slider-ticks">
+            <span>0°</span>
+            <span>150°</span>
+            <span>300°</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<!-- Copied from firebase-config.js.example; gitignored. -->
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

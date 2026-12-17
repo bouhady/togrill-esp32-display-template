@@ -1,0 +1,16 @@
+# Full-flash backup of the board's factory firmware: 4MB vendor blob, kept local.
+esp32-stock-firmware-4MB.bin
+
+# arduino-cli build output
+build/
+*.elf
+*.hex
+
+# Firebase
+web/firebase-config.js
+ToGrillDisplay/secrets.h
+firmware/**/secrets.h
+.firebase/
+firebase-debug.log
+database-debug.log
+node_modules/
